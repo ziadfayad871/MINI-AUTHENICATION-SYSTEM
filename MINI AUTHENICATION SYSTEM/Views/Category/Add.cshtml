@@ -1,0 +1,30 @@
+﻿
+@model Category
+@{
+    ViewData["Title"] = "Add Category";
+}
+<h1 class="mt-4">Add Category</h1>
+<form asp-action="Add" method="post">
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Last_Name" class="control-label">LastName</label>
+        <input asp-for="Last_Name" class="form-control" />
+        <span asp-validation-for="Last_Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PasswordHash" class="control-label">Password</label>
+        <input asp-for="PasswordHash" class="form-control" required />
+        <span asp-validation-for="PasswordHash" class="text-danger" ></span>
+        <label asp-for="PasswordHash" class="control-label">Confirm Password</label>
+        <input asp-for="PasswordHash" class="form-control"  required/>
+        <span asp-validation-for="PasswordHash" class="text-danger"></span>
+    </div>
+    <div class="form-group mt-3">
+        <input type="submit" value="Add Category" class="btn btn-primary" />
+    </div>
+</form>

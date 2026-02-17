@@ -1,0 +1,83 @@
+﻿@using DataAccess.Models
+@model RegisterVM
+<form class="w-100" asp-action="Register" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- Name -->
+    <div class="d-flex flex-row align-items-center mb-4">
+        <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+        <div data-mdb-input-init class="form-outline flex-fill mb-0">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Last_name -->
+    <div class="d-flex flex-row align-items-center mb-4">
+        <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+        <div data-mdb-input-init class="form-outline flex-fill mb-0">
+            <label asp-for="Last_name"></label>
+            <input asp-for="Last_name" class="form-control" />
+            <span asp-validation-for="Last_name" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Password + Eye -->
+    <div class="d-flex flex-row align-items-center mb-4">
+        <i class="fas fa-lock fa-lg me-3 fa-fw"></i>
+        <div data-mdb-input-init class="form-outline flex-fill mb-0" style="position:relative;">
+            <label asp-for="Password"></label>
+            <input asp-for="Password"
+                   id="PasswordInput"
+                   type="password"
+                   class="form-control"
+                   style="padding-right:45px;" />
+            <span id="EyePassword"
+                  onclick="togglePassword('PasswordInput','EyePassword')"
+                  style="position:absolute; right:12px; top:38px; cursor:pointer; font-size:18px; user-select:none;">
+                👁️
+            </span>
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Confirm Password + Eye -->
+    <div class="d-flex flex-row align-items-center mb-4">
+        <i class="fas fa-key fa-lg me-3 fa-fw"></i>
+        <div data-mdb-input-init class="form-outline flex-fill mb-0" style="position:relative;">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword"
+                   id="ConfirmPasswordInput"
+                   type="password"
+                   class="form-control"
+                   style="padding-right:45px;" />
+            <span id="EyeConfirm"
+                  onclick="togglePassword('ConfirmPasswordInput','EyeConfirm')"
+                  style="position:absolute; right:12px; top:38px; cursor:pointer; font-size:18px; user-select:none;">
+                👁️
+            </span>
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
+        <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg">
+            Create account
+        </button>
+    </div>
+</form>
+<script>
+    function togglePassword(inputId, eyeId) {
+        var input = document.getElementById(inputId);
+        var eye = document.getElementById(eyeId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            eye.innerText = "🙈";
+        } else {
+            input.type = "password";
+            eye.innerText = "👁️";
+        }
+    }
+</script>

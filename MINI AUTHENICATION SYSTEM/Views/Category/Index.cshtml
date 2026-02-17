@@ -1,0 +1,54 @@
+﻿@model List<Category>
+@{
+    ViewData["Title"] = "Category List";
+}
+
+<h1 class="mt-4">Category List</h1>
+<a class="btn btn-primary m-4 d-sm-grid justify-content-sm-around" asp-action="Add">Add</a>
+<table class="table table-success table-striped">
+    <thead>
+        <tr>
+            <th class="text-success">
+             Name
+            </th>
+            <th class="text-success">
+             LastName
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-success">
+                    @item.Name
+                </td>
+                <td class="text-success">
+                    @item.Last_Name
+                </td>
+                <td>
+                    <a class="btn btn-success" asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a class="btn btn-info" asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <form asp-controller="Category"
+                          asp-action="Delete"
+                          asp-route-id="@item.Id"
+                          method="post"
+                          style="display:inline;">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="btn btn-danger">
+                            Delete
+                        </button>
+                    </form>
+
+
+                </td>
+            </tr>  
+        }
+        
+
+    </tbody>
+</table>
+<a class="d-flex justify-content-center m-4 btn btn-dark" asp-controller="Home" asp-action="Index"> logout </a>

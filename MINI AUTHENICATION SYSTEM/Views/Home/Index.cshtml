@@ -1,0 +1,99 @@
+﻿@model DataAccess.Models.LoginVM
+
+<section class="h-100 gradient-form" style="background-color:#eee;">
+    <div class="container py-5 h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col-xl-10">
+                <div class="card rounded-3 text-black">
+                    <div class="row g-0">
+                        <div class="col-lg-6">
+                            <div class="card-body p-md-5 mx-md-4">
+
+                                <div class="text-center">
+                                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/lotus.webp"
+                                         style="width:185px;" alt="logo" />
+                                </div>
+
+                                <form asp-action="Index" method="post">
+                                    @Html.AntiForgeryToken()
+
+                                    <p>Please login to your account</p>
+
+                                    <!-- Username -->
+                                    <div data-mdb-input-init class="form-outline mb-4">
+                                        <label asp-for="Username">Username:</label>
+                                        <input asp-for="Username" class="form-control" />
+                                    </div>
+
+                                    <!-- Password + Eye -->
+                                    <div data-mdb-input-init class="form-outline mb-4" style="position:relative;">
+                                        <label asp-for="Password">Password:</label>
+
+                                        <input asp-for="Password"
+                                               class="form-control"
+                                               type="password"
+                                               id="PasswordInput"
+                                               style="padding-right:45px;" />
+
+                                        <span id="EyeIcon"
+                                              onclick="togglePassword()"
+                                              style="
+                                                  position:absolute;
+                                                  right:12px;
+                                                  top:38px;
+                                                  cursor:pointer;
+                                                  font-size:18px;
+                                                  user-select:none;">
+                                            👁️
+                                        </span>
+                                    </div>
+
+                                    @if (ViewBag.Error != null)
+                                    {
+                                        <div class="text-danger">@ViewBag.Error</div>
+                                    }
+
+                                    <div class="text-center pt-1 mb-5 pb-1">
+                                        <button type="submit"
+                                                data-mdb-button-init
+                                                data-mdb-ripple-init
+                                                class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3">
+                                            Login
+                                        </button>
+                                    </div>
+
+                                    <div class="d-flex align-items-center justify-content-center pb-4">
+                                        <p class="mb-0 me-2">Don't have an account?</p>
+                                        <a data-mdb-button-init
+                                           data-mdb-ripple-init
+                                           class="btn btn-outline-danger"
+                                           asp-action="Register">
+                                            Create new account
+                                        </a>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function togglePassword() {
+        var input = document.getElementById("PasswordInput");
+        var icon = document.getElementById("EyeIcon");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.innerText = "🙈";
+        } else {
+            input.type = "password";
+            icon.innerText = "👁️";
+        }
+    }
+</script>
